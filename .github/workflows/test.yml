@@ -1,0 +1,39 @@
+# Tries the check on itself: on the sample site in example/, and on a preview's address.
+name: SEO check
+
+on:
+  pull_request:
+  deployment_status:
+
+permissions:
+  contents: read
+  pull-requests: write
+  deployments: read
+
+jobs:
+  files:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./
+        with:
+          folder: example
+          ignore: og-image-missing, jsonld-missing, sitemap-missing, llms-missing, canonical-missing
+
+  preview:
+    if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The check itself comes from the main branch. Only the files to look through are the pull request's.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: main
+      - uses: ./
+        with:
+          max-pages: 5
