@@ -14,7 +14,7 @@ A comment looks like this:
 > **Fixed**
 > - **No description**: `/cakes`
 
-There's one comment for each pull request, kept up to date as it changes.
+There's one comment for each pull request, kept up to date as it changes. [See one on a sample pull request](https://github.com/kavya5cloud/populr-seo/pull/1).
 
 ## Set it up
 
@@ -36,7 +36,7 @@ jobs:
     if: github.event.deployment_status.state == 'success' && !startsWith(github.event.deployment.environment, 'Production')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.deployment.sha }}
           persist-credentials: false
@@ -65,10 +65,10 @@ jobs:
   seo:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
